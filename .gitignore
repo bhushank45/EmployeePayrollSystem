@@ -1,3 +1,9 @@
 bin/
 .settings/
 *.class
+.metadata/
+
+.sonarlint/
+
+db.properties
+labs/
