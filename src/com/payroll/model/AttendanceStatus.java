@@ -5,11 +5,4 @@ public enum AttendanceStatus {
     ABSENT,
     HALF_DAY,
     LEAVE;
-
-    public static AttendanceStatus fromDb(String value) {
-        if (value == null || value.isBlank()) {
-            return null;
-        }
-        return AttendanceStatus.valueOf(value.trim().toUpperCase());
-    }
 }
