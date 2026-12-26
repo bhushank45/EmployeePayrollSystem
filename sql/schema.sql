@@ -53,7 +53,7 @@ CREATE TABLE attendance (
     id INT PRIMARY KEY AUTO_INCREMENT,
     emp_id INT NOT NULL,
     att_date DATE NOT NULL,
-    status ENUM('PRESENT', 'ABSENT', 'HALF_DAY') NOT NULL,
+    status ENUM('PRESENT', 'ABSENT', 'HALF_DAY', 'LEAVE') NOT NULL,
     UNIQUE KEY unique_emp_date (emp_id, att_date), -- It prevents duplicate attendance for the same employee on the same date.
     FOREIGN KEY (emp_id) REFERENCES employees(id) ON DELETE CASCADE -- deleting the parent record will delete the child records
 );
@@ -75,4 +75,6 @@ CREATE TABLE payroll (
 );
 
 DESC payroll;
+
+
 SHOW TABLES;
