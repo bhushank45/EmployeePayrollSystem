@@ -13,7 +13,7 @@ public class Main {
 
 	public static void main(String[] args) {
 		while (true) {
-			System.out.println("*** Employee Payroll System ***");
+			System.out.println("\n***Employee Payroll System***");
 			System.out.println("1. Login");
 			System.out.println("2. Exit");
 			System.out.print("Choose option: ");
@@ -44,13 +44,14 @@ public class Main {
 				return;
 			}
 			
-			System.out.println("Login Successful! Role: "+ user.getRole());
+			System.out.println("\nLogin Successful! Role: "+ user.getRole());
 			
 			if(user.getRole() == Role.ADMIN) {
-				System.out.println("Admin menu will be added next.");
-			} else {
-				System.out.println("Employee menu will be added next.");
+			    System.out.println("Admin menu will be added next.");
+			} else if(user.getRole() == Role.EMPLOYEE) {
+			    EmployeeMenu.show(user);
 			}
+			
 		} catch (SQLException e) {
 			System.out.println("Database error: "+ e.getMessage());
 		}
